@@ -60,9 +60,9 @@ export default function BookReader({ content, title }: BookReaderProps) {
             lineHeight: lineHeight,
           }}
         >
-          <ReactMarkdown
-            className="prose prose-stone max-w-none"
-            components={{
+          <div className="prose prose-stone max-w-none">
+            <ReactMarkdown
+              components={{
               h1: ({node, ...props}) => <h1 className="text-3xl sm:text-4xl font-serif mb-6 mt-8 first:mt-0" {...props} />,
               h2: ({node, ...props}) => <h2 className="text-2xl sm:text-3xl font-serif mb-4 mt-6" {...props} />,
               h3: ({node, ...props}) => <h3 className="text-xl sm:text-2xl font-serif mb-3 mt-5" {...props} />,
@@ -89,6 +89,7 @@ export default function BookReader({ content, title }: BookReaderProps) {
           >
             {content}
           </ReactMarkdown>
+          </div>
         </div>
       </div>
 
