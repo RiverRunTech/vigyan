@@ -1,36 +1,147 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vigyan Library
+
+A beautiful digital book reader built with Next.js, designed for comfortable reading with magnifiable text and responsive layouts.
+
+## Features
+
+- 📚 **Multiple Books Support** - Organize and read multiple books from your library
+- 🔍 **Magnifiable Text** - Adjust font size from 12px to 36px without content being cut off
+- 📱 **Fully Responsive** - Content adapts perfectly to any viewport (desktop, tablet, mobile)
+- 📖 **Book-like Experience** - Cream-colored background, serif fonts, and generous spacing for comfortable reading
+- ⚡ **Fast & Static** - Built with Next.js for blazing-fast page loads
+- 🎨 **Beautiful UI** - Clean, distraction-free interface focused on reading
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install Dependencies
+
+```bash
+npm install
+```
+
+### 2. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see your library.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Add Your Books
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Books are stored in the `content/books/` directory. Each book should have its own folder.
 
-## Learn More
+#### Directory Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+content/books/
+  my-book/
+    content.md          # Book content in Markdown
+    metadata.json       # Book information
+  another-book/
+    content.md
+    metadata.json
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+#### Create a New Book
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Create a folder** in `content/books/` with your book name (use kebab-case):
+   ```bash
+   mkdir -p content/books/your-book-name
+   ```
 
-## Deploy on Vercel
+2. **Add `metadata.json`**:
+   ```json
+   {
+     "title": "Your Book Title",
+     "author": "Author Name",
+     "description": "A brief description of your book",
+     "coverImage": "/covers/your-book.jpg"
+   }
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Add `content.md`** with your book content in Markdown format
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Converting PDFs to Markdown
+
+You can convert your PDF books to Markdown using these tools:
+
+### Using pandoc
+```bash
+pandoc input.pdf -o output.md
+```
+
+### Using pdf2md
+```bash
+npm install -g pdf2md
+pdf2md input.pdf > output.md
+```
+
+### Manual Method
+1. Copy text from PDF
+2. Format it in Markdown
+3. Save as `content.md`
+
+## Reading Experience
+
+The reader provides:
+- **Font size controls** (A-, A+, Reset buttons)
+- **Smooth text reflow** - content never gets cut off when magnified
+- **Back to library** button for easy navigation
+- **Markdown rendering** with support for:
+  - Headings (h1-h6)
+  - Bold, italic, code
+  - Lists (ordered & unordered)
+  - Blockquotes
+  - Code blocks
+  - And more!
+
+## Project Structure
+
+```
+vigyan/
+├── app/
+│   ├── page.tsx              # Library homepage
+│   └── book/[id]/
+│       └── page.tsx          # Individual book reader
+├── components/
+│   └── BookReader.tsx        # Main reading component
+├── content/
+│   └── books/                # Your books go here
+│       └── sample-book/
+│           ├── content.md
+│           └── metadata.json
+└── lib/
+    └── books.ts              # Book management utilities
+```
+
+## Deployment
+
+### Deploy to Vercel
+
+```bash
+npm install -g vercel
+vercel
+```
+
+### Build for Production
+
+```bash
+npm run build
+npm run start
+```
+
+## Tech Stack
+
+- **Next.js 15** - React framework
+- **TypeScript** - Type safety
+- **Tailwind CSS** - Styling
+- **react-markdown** - Markdown rendering
+
+## License
+
+MIT
+
+---
+
+Built with ❤️ by RiverRun Tech
